@@ -75,7 +75,8 @@ Then open http://localhost:4173. On Windows you can also double-click `start.bat
 |---|---|
 | `npm test` | Runs the 98 tests of the physics, the texts and the hand signs |
 | `npm run build` | Packs the website into the folder `dist` |
-| `npm run deploy` | Builds the website and publishes it on GitHub Pages |
+
+Every push to `main` runs the tests and then updates the website by itself (`.github/workflows/pages.yml`).
 
 ## How it is made
 
