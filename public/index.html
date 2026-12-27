@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Particle Lab</title>
+<meta name="description" content="Build particles, atoms and molecules in 3D with your mouse or your bare hands, and learn the real physics behind them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230d2470'/%3E%3Ccircle cx='11' cy='12' r='4' fill='%23ffb45e'/%3E%3Ccircle cx='21' cy='12' r='4' fill='%23ffb45e'/%3E%3Ccircle cx='16' cy='21' r='4' fill='%235fb4ff'/%3E%3C/svg%3E">
+<link rel="preload" href="lib/font/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="tour.css?v=1">
+<script type="importmap">{ "imports": { "three": "./lib/three/three.module.js" } }</script>
+</head>
+<body>
+<div id="stage"><canvas id="scene"></canvas><canvas id="overlay"></canvas><div id="labels" aria-hidden="true"></div></div>
+
+<header class="chrome">
+  <h1>Particle Lab</h1>
+  <nav id="tabs" aria-label="Sections"><a href="#build">Build</a><a href="#atoms">Atoms</a><a href="#reactions">Reactions</a><a href="#sims">Simulations</a><a href="#quantum">Quantum</a><a href="#guide">Guide</a></nav>
+</header>
+<nav id="goals" class="chrome" aria-label="Things to build"><ol id="goal-list"></ol></nav>
+<nav id="side" class="chrome" aria-label="In this section"><ul id="side-list"></ul></nav>
+
+<div id="right">
+
+<section id="camera-box" class="chrome" aria-label="Hand control">
+  <div class="row"><button id="tour-button" class="soft" type="button">Tour</button><button id="camera-button" class="primary" type="button">Use my hands</button></div>
+  <div id="preview" inert><video id="video" playsinline muted></video><canvas id="trace"></canvas></div>
+  <p id="camera-status" role="status"></p>
+  <details id="signs" hidden>
+    <summary>Hand signs</summary>
+    <dl>
+      <dt>Pinch</dt><dd>Grab, or press a button</dd>
+      <dt>Pinch and move</dt><dd>Turn the view</dd>
+      <dt>Two hands pinched</dt><dd>Pull to zoom or split</dd>
+      <dt>Two fingers up</dt><dd>Move up or down to zoom</dd>
+      <dt>Fist</dt><dd>Hold to reset the view</dd>
+      <dt>Thumbs up</dt><dd>Hold for the main button</dd>
+      <dt>Open hand, swipe</dt><dd>Next or previous</dd>
+    </dl>
+  </details>
+</section>
+
+<div id="zoom" class="chrome" role="group" aria-label="View">
+  <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out (-)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button type="button" id="zoom-reset" aria-label="Reset view" title="Reset view (0)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+
+<section id="console" class="chrome" aria-label="Add particles">
+  <form id="command">
+    <label for="command-input" class="hidden-text">Particles to add</label>
+    <input id="command-input" autocomplete="off" spellcheck="false" placeholder="Type 2 up and 1 down">
+    <button type="submit" class="primary">Add</button>
+  </form>
+  <div id="tools">
+    <p id="help"></p>
+    <button type="button" id="forces-button" aria-pressed="false">Forces</button>
+    <button type="button" id="clear-button">Clear</button>
+    <button type="button" id="hologram-button">Hologram view</button>
+  </div>
+</section>
+<section id="panel" class="chrome" aria-label="Controls"></section>
+</div>
+
+<p id="leave">Press Esc or double-tap an empty spot to leave</p>
+<div id="message" class="chrome" aria-hidden="true"></div>
+<p id="announce" class="hidden-text" role="status" aria-live="polite"></p>
+<div id="problem" role="alert" hidden><h2></h2><p></p><a href="http://localhost:4173">Open http://localhost:4173</a></div>
+<script>
+  // Plain script, so it still runs when the lab itself cannot start.
+  window.showProblem = function (title, text, link) {
+    var box = document.getElementById('problem');
+    box.querySelector('h2').textContent = title;
+    box.querySelector('p').textContent = text;
+    box.querySelector('a').hidden = !link;
+    box.hidden = false;
+  };
+  if (location.protocol === 'file:') showProblem('Open the lab from its address', 'Browsers block this page when the file is opened directly. Double-click start.bat in the particle-lab folder, then use the address below.', true);
+  else addEventListener('load', function () { setTimeout(function () {
+    if (!window.lab && document.getElementById('problem').hidden) showProblem('The lab could not start', 'Reload the page. If that does not help, try it in the newest Chrome or Edge.', false);
+  }, 4000); });
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

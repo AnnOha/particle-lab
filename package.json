@@ -1,0 +1,18 @@
+{
+  "name": "particle-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build particles, atoms and molecules in 3D with your mouse or your bare hands.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geologica": "^6.0.0",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "three": "^0.188.0"
+  }
+}

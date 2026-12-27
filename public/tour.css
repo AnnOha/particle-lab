@@ -1,0 +1,87 @@
+/* ---------- Welcome: the lab out of focus, then the focus pull ---------- */
+@property --iris { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.welcome-lens {
+  position: fixed; inset: 0; z-index: 8; pointer-events: none;
+  backdrop-filter: blur(14px);
+  mask-image: radial-gradient(circle farthest-corner at 58% 44%, transparent calc(var(--iris) - 70%), #000 var(--iris));
+  transition: --iris .6s cubic-bezier(.45, .05, .4, 1), backdrop-filter .6s cubic-bezier(.5, 0, .5, 1);
+}
+.welcome-lens::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(75deg, rgb(3 10 38 / .86) 20%, rgb(5 16 62 / .72) 55%, rgb(9 28 98 / .5));
+  transition: opacity .6s cubic-bezier(.5, 0, .5, 1);
+}
+.welcome-lens.clear { --iris: 170%; backdrop-filter: blur(0); }
+.welcome-lens.clear::before { opacity: 0; }
+
+.welcome {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: clamp(24px, 5.5vmin, 64px) max(24px, 5.5vw);
+  overflow: auto; align-content: end; color: var(--ink); background: none; border: 0;
+  transition: opacity .2s ease-out, transform .2s ease-out, display .2s allow-discrete, overlay .2s allow-discrete;
+}
+.welcome::backdrop { background: none; }
+.welcome[open] { display: grid; }
+.welcome:not([open]) { opacity: 0; transform: translateY(-8px); pointer-events: none; }
+.welcome h2 { margin: 0 0 clamp(18px, 4.5vh, 44px) -.05em; font-size: min(15vw, 24vh, 210px); font-weight: 250; line-height: .92; letter-spacing: -.05em; }
+.welcome h2 span { display: block; }
+.welcome p { margin: 0; max-width: 44ch; font-size: 18px; line-height: 1.5; color: #dbe3fb; text-wrap: pretty; }
+.welcome p.welcome-line { max-width: none; margin-bottom: 8px; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.25; letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+.welcome-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: clamp(20px, 4vh, 36px); }
+.welcome-actions button { height: 52px; padding: 0 24px; border-radius: 16px; font-size: 17px; }
+.welcome[open] .welcome-text > * { animation: welcome-in .7s var(--settle) backwards; }
+.welcome[open] .welcome-text > :nth-child(2) { animation-delay: .07s; }
+.welcome[open] .welcome-text > :nth-child(3) { animation-delay: .12s; }
+@keyframes welcome-in { from { opacity: 0; transform: translateY(18px); } }
+
+/* ---------- Tour ---------- */
+.tour { position: fixed; inset: 0; z-index: 9; overflow: hidden; pointer-events: none; }
+.hologram .tour { visibility: hidden; }
+.tour-spot {
+  position: absolute; top: 0; left: 0; transform-origin: 0 0; border-radius: 20px;
+  box-shadow: inset 0 0 0 1.5px rgb(238 242 255 / .75), 0 0 0 var(--reach, 0) rgb(3 10 38 / .58);
+  transition: opacity .2s ease;
+}
+.tour-spot.area { border-radius: 56px; box-shadow: inset 0 0 0 1.5px rgb(238 242 255 / .3), 0 0 0 var(--reach, 0) rgb(3 10 38 / .58); }
+.tour-spot.off { opacity: 0; }
+.tour-bubble { position: absolute; top: 0; left: 0; width: min(340px, 100vw - 24px); padding: 18px; pointer-events: auto; }
+.tour-back { position: absolute; inset: 0; transform-origin: 0 0; border-radius: 22px; background: #122a80; box-shadow: inset 0 0 0 1px var(--line), 0 18px 50px rgb(1 5 24 / .6); }
+.tour-body { position: relative; transition: opacity .16s ease; }
+.tour-count { display: flex; justify-content: space-between; align-items: center; margin: 0 0 10px; font-size: 14px; color: #c3cef2; font-variant-numeric: tabular-nums; }
+.tour-count i { display: flex; gap: 6px; }
+.tour-count b { width: 7px; height: 7px; border-radius: 50%; background: rgb(195 206 242 / .32); }
+.tour-count .past { background: rgb(195 206 242 / .75); }
+.tour-count .here { background: var(--ink); box-shadow: 0 0 0 3px rgb(238 242 255 / .22); }
+.tour h2 { margin: 0 0 6px; font-size: 20px; font-weight: 500; line-height: 1.25; letter-spacing: -.012em; text-wrap: balance; }
+#tour-text p { margin: 0; font-size: 15.5px; line-height: 1.45; color: #dbe3fb; text-wrap: pretty; }
+#tour-text p + p { margin-top: 6px; }
+#tour-text p.tour-more { font-size: 14px; color: #c3cef2; }
+#tour-text .tour-line { display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+#tour-text strong { font-weight: 550; color: var(--ink); }
+#tour-text button { margin-top: 10px; }
+.tour-actions { position: relative; display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.tour-actions button { height: 40px; }
+.tour-actions .tour-skip { margin: 0 auto 0 -12px; padding: 0 12px; font-weight: 400; color: #c3cef2; }
+.tour-actions .tour-skip:hover { color: var(--ink); }
+
+/* The friendly tick */
+.tour-done { position: absolute; inset: 0 18px 58px; display: flex; align-items: center; gap: 14px; margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -.012em; pointer-events: none; opacity: 0; transition: opacity .12s ease; }
+.tour-done svg { flex: none; width: 44px; height: 44px; padding: 9px; border-radius: 50%; background: var(--ink); fill: none; stroke: #0d2470; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transform: scale(.7); transition: transform .34s cubic-bezier(.3, 1.5, .5, 1); }
+.tour-bubble.done .tour-done { opacity: 1; transition-duration: .18s; }
+.tour-bubble.done .tour-done svg { transform: none; }
+.tour-bubble.done .tour-body { opacity: 0; }
+
+/* Calm: nothing moves, things only fade. */
+.welcome-lens[data-calm] { transition: opacity .24s ease; mask-image: none; }
+.welcome-lens[data-calm].clear { opacity: 0; backdrop-filter: blur(14px); }
+.welcome-lens[data-calm]::before { transition: none; }
+.welcome[data-calm]:not([open]) { transform: none; }
+.welcome[data-calm][open] .welcome-text > * { animation: none; }
+.tour[data-calm] .tour-done svg { transform: none; transition: none; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .welcome-lens { backdrop-filter: none; }
+  .welcome-lens::before { background: linear-gradient(75deg, #030a26 20%, #0b1f63); }
+}
+@supports not (backdrop-filter: blur(1px)) { .welcome-lens::before { background: linear-gradient(75deg, rgb(3 10 38 / .95) 20%, rgb(9 28 98 / .86)); } }
+@media (max-width: 860px) { .welcome-lens::before { background: linear-gradient(0deg, rgb(3 10 38 / .86) 45%, rgb(9 28 98 / .6)); } }
+@media (max-width: 520px) { .welcome h2 { font-size: min(20vw, 15vh); } .welcome-actions button { flex: 1 1 100%; } }
